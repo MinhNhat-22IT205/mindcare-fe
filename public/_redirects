@@ -1,0 +1,10 @@
+# Cloudflare Workers static assets: app entry routes (landing stays at /)
+/app /app/index.html 200
+/app/contact-invitation /app/index.html 200
+/app/contact-invitation/ /app/index.html 200
+/contact-invitation /app/index.html 200
+/contact-invitation/ /app/index.html 200
+/reset /app/index.html 200
+/reset/ /app/index.html 200
+/reset-password /app/index.html 200
+/reset-password/ /app/index.html 200
