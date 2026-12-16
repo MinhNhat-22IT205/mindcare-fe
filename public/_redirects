@@ -1,10 +1,14 @@
 # Cloudflare Workers static assets: app entry routes (landing stays at /)
-/app /app/index.html 200
-/app/contact-invitation /app/index.html 200
-/app/contact-invitation/ /app/index.html 200
-/contact-invitation /app/index.html 200
-/contact-invitation/ /app/index.html 200
-/reset /app/index.html 200
-/reset/ /app/index.html 200
-/reset-password /app/index.html 200
-/reset-password/ /app/index.html 200
+# Destination must be the canonical /app/, not /app/index.html: default
+# html_handling 307-canonicalizes index.html to /app/, losing the pathname
+# the app needs (e.g. /contact-invitation). A 200 proxy keeps the original
+# URL, so pathname and query string (uid/token) survive. /app itself is
+# left to html_handling, which 307s it to /app/.
+/app/contact-invitation /app/ 200
+/app/contact-invitation/ /app/ 200
+/contact-invitation /app/ 200
+/contact-invitation/ /app/ 200
+/reset /app/ 200
+/reset/ /app/ 200
+/reset-password /app/ 200
+/reset-password/ /app/ 200
